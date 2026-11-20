@@ -10,8 +10,8 @@
 
 | Week | Focus | Deliverable | Status |
 |---|---|---|---|
-| 0 | Kickoff: LLMs & agents big picture, free toolkit setup | Toolkit ready, first paper logged | 🟡 |
-| 1 | Backprop from scratch (micrograd) | [`01-micrograd`](./01-micrograd) | ⬜ |
+| 0 | Kickoff: LLMs & agents big picture, free toolkit setup | Toolkit ready, first paper logged | ✅ |
+| 1 | Backprop from scratch (micrograd) | [`01-micrograd`](./01-micrograd) | ✅ |
 | 2 | Language models v1 (bigram → MLP) | Lebanese/Arabic name generator | ⬜ |
 | 3 | Training deep nets (activations, BatchNorm) | "What breaks training" notes | ⬜ |
 | 4 | Build GPT from scratch | Mini-GPT trained on Arabic text | ⬜ |
@@ -49,6 +49,7 @@ papers/         paper notes + reproduction
 | # | Paper | Topic |
 |---|---|---|
 | 1 | [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) | Agents |
+| 2 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) | Reasoning |
 
 ---
 

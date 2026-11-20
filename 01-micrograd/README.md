@@ -1,24 +1,33 @@
 # 01 · micrograd
-Week 1: a tiny autograd engine + neural net built from scratch, following Karpathy's lecture, with my own tweaks.
 
-## Files
-- `fix_the_broken_micrograd.py`: fix-the-broken challenge. 4 one-line bugs, my fixes + notes are in the comments
-- `micrograd_relu.py`: added ReLU, trains the same MLP with tanh vs ReLU hidden layers
-- `relu_vs_tanh_output.txt`: results for seed 1 and seed 1337
+A tiny autograd engine and neural net written from scratch in pure Python, following Karpathy's [micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0).
 
-## The 4 bugs I fixed
-1. **add:** `other.grad = out.grad` → `+=` so it adds up the value and doesn't replace it
-2. **mul:** `other.grad * out.grad` → `other.data * out.grad`: we multiply the data in other by the output's grad, not other's grad
-3. **tanh:** `(1 - t)` → `(1 - t**2)`: by formula it's t squared, not t
-4. **training loop:** reset the grads to 0 before `loss.backward()`: grads use `+=` so they add up, and learning starts from the wrong numbers
+```bash
+python micrograd.py            # gradient check + tanh vs ReLU training
+python micrograd.py --seed 1   # the dead-ReLU case
+```
+
+## What's inside
+- **`Value`**: a scalar that tracks its gradient. Supports `+ * ** tanh relu` and `backward()` (topological sort + chain rule)
+- **`Neuron` / `Layer` / `MLP`**: a small net built on `Value`
+- **`gradcheck()`**: compares each op's gradient with a numerical estimate
+
+## Debugging challenge
+4 one-line bugs were planted in the engine. I found them with the gradient checker and fixed them:
+
+| where | bug | fix |
+|---|---|---|
+| `+` backward | `other.grad = out.grad` | `+=`: a value used twice gets gradient from both paths |
+| `*` backward | `other.grad * out.grad` | `other.data * out.grad`: d(a·b)/da is b's value |
+| `tanh` backward | `(1 - t)` | `(1 - t**2)`: d/dx tanh(x) = 1 − tanh²(x) |
+| training loop | no grad reset | zero grads before `backward()`, otherwise they pile up across steps |
 
 ## tanh vs ReLU
-| seed | tanh final loss | ReLU final loss |
-|---|---|---|
-| 1337 | 0.0202 | 0.0114 |
-| 1 | 0.0274 | 2.6771 (stuck) |
+Same MLP (3 → 4 → 4 → 1), same data, 40 steps, lr 0.05. Only the hidden activation changes.
 
-- ReLU: if act is negative → 0, if positive it stays the same
-- with seed 1, act was negative for 3 of the 4 examples, so 3 preds were the same: 0.326
-- a ReLU neuron is dead when its act is negative for every example. Its gradient is 0, so its weights can't be changed
-- Leaky ReLU fixes it with a slope of 0.01 for negatives
+| seed | tanh loss | ReLU loss |
+|---|---|---|
+| 1337 | 0.020 | **0.011** |
+| 1 | **0.027** | 2.677 (stuck) |
+
+**Dead ReLU:** with seed 1, every neuron in the 2nd hidden layer gets a negative input for 3 of the 4 examples, right from the random start. ReLU outputs 0 there and its gradient is 0, so those weights never update. The last neuron only sees zeros, so it outputs `tanh(bias)` = **0.326** for all 3 examples. tanh never has a zero slope, so it doesn't get stuck. Leaky ReLU (slope ~0.01 for negatives) is the usual fix.

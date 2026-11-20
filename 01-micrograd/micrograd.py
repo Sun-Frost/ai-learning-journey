@@ -1,14 +1,17 @@
-# =====================================================================
-#  FIX-THE-BROKEN-MICROGRAD  (Week 1 challenge)
-#  There are exactly 4 bugs. Each one is a single line.
-#    - 3 bugs are inside the Value class (backward math)
-#    - 1 bug is in the training loop at the bottom
-#  Rules: docs / Google OK, no copying Karpathy's repo.
-#  Tools: run gradcheck() -> it tells you WHICH operation is wrong.
-#         then run train() -> the loss should go down smoothly.
-# =====================================================================
+"""
+micrograd: a tiny autograd engine + MLP, written from scratch.
+
+- Value: scalar that tracks its gradient (+, *, **, tanh, relu, backward)
+- Neuron / Layer / MLP: a small neural net built on Value
+- gradcheck(): compares backward() grads with numerical grads
+- train(): trains the same MLP with tanh vs ReLU hidden layers
+
+Run:  python micrograd.py            (seed 1337)
+      python micrograd.py --seed 1   (dead-ReLU case)
+"""
 import math
 import random
+import argparse
 
 
 class Value:
@@ -67,7 +70,7 @@ class Value:
         out._backward = _backward
         return out
 
-    # helpers built from the ops above (these are fine)
+    # helpers built from the ops above
     def __neg__(self): return self * -1
     def __sub__(self, other): return self + (-other)
     def __radd__(self, other): return self + other
@@ -89,7 +92,7 @@ class Value:
             node._backward()
 
 
-# ----------------------------- the net (fine) -----------------------
+# ----------------------------- the net ------------------------------
 class Neuron:
     def __init__(self, nin, act='tanh'):
         self.act = act
@@ -132,7 +135,7 @@ class MLP:
         return [p for l in self.layers for p in l.parameters()]
 
 
-# ----------------------------- gradcheck (fine) ---------------------
+# ----------------------------- gradcheck ----------------------------
 # Compares your backward() grads with a numerical estimate:
 #   nudge the input by a tiny h, see how much the output moves.
 def numerical_grad(f, x, h=1e-6):
@@ -145,6 +148,7 @@ def gradcheck():
         "mul  (a * a)":  lambda a: a * a,
         "pow  (a ** 3)": lambda a: a ** 3,
         "tanh (a.tanh)": lambda a: a.tanh(),
+        "relu (a.relu)": lambda a: a.relu(),
     }
     for name, f in tests.items():
         a = Value(0.7)
@@ -156,8 +160,8 @@ def gradcheck():
 
 
 # ----------------------------- training -----------------------------
-def train(act='tanh', steps=40, lr=0.05):
-    random.seed(1337)
+def train(act='tanh', seed=1337, steps=40, lr=0.05):
+    random.seed(seed)
     xs = [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5], [0.5, 1.0, 1.0], [1.0, 1.0, -1.0]]
     ys = [1.0, -1.0, -1.0, 1.0]
     model = MLP(3, [4, 4, 1], act)
@@ -166,7 +170,7 @@ def train(act='tanh', steps=40, lr=0.05):
         preds = [model(x) for x in xs]
         loss = sum((p - y) ** 2 for p, y in zip(preds, ys))
 
-        for p in model.parameters():
+        for p in model.parameters():  # grads use +=, so reset them every step
             p.grad = 0.0
         loss.backward()
 
@@ -179,7 +183,13 @@ def train(act='tanh', steps=40, lr=0.05):
 
 
 if __name__ == "__main__":
-    for act in ['tanh', 'relu']:
-        print(f"===== hidden activation: {act} =====")
-        train(act)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=1337)
+    seed = parser.parse_args().seed
+
+    gradcheck()
+    print()
+    for act in ["tanh", "relu"]:
+        print(f"===== hidden activation: {act} (seed {seed}) =====")
+        train(act, seed)
         print()
