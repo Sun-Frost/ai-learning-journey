@@ -1,0 +1,47 @@
+# micrograd_relu.py output, two seeds
+
+## random.seed(1)
+===== hidden activation: tanh =====
+step  0  loss 6.2443
+step  5  loss 0.8482
+step 10  loss 0.1612
+step 15  loss 0.0843
+step 20  loss 0.0562
+step 25  loss 0.0419
+step 30  loss 0.0332
+step 35  loss 0.0274
+final preds: [0.954, -0.904, -0.928, 0.919]
+
+===== hidden activation: relu =====
+step  0  loss 6.3725
+step  5  loss 4.1453
+step 10  loss 3.3313
+step 15  loss 2.9216
+step 20  loss 2.7297
+step 25  loss 2.6971
+step 30  loss 2.6829
+step 35  loss 2.6771
+final preds: [0.326, 0.326, -0.915, 0.326]
+
+## random.seed(1337)
+===== hidden activation: tanh =====
+step  0  loss 6.0054
+step  5  loss 2.2732
+step 10  loss 0.5055
+step 15  loss 0.1057
+step 20  loss 0.0535
+step 25  loss 0.0350
+step 30  loss 0.0257
+step 35  loss 0.0202
+final preds: [0.926, -0.986, -0.927, 0.925]
+
+===== hidden activation: relu =====
+step  0  loss 4.2348
+step  5  loss 0.2149
+step 10  loss 0.0782
+step 15  loss 0.0413
+step 20  loss 0.0264
+step 25  loss 0.0188
+step 30  loss 0.0143
+step 35  loss 0.0114
+final preds: [0.997, -0.989, -0.925, 0.94]
