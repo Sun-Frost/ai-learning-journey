@@ -13,7 +13,7 @@
 | 0 | Kickoff: LLMs & agents big picture, free toolkit setup | Toolkit ready, first paper logged | ✅ |
 | 1 | Backprop from scratch (micrograd) | [`01-micrograd`](./01-micrograd) | ✅ |
 | 2 | Language models v1 (bigram → MLP) | [`02-makemore`](./02-makemore): Arabic name generator | ✅ |
-| 3 | Training deep nets (activations, BatchNorm) | "What breaks training" notes | ⬜ |
+| 3 | Training deep nets (activations, BatchNorm) | [`03-training-deep-nets`](./03-training-deep-nets): "What breaks training" | ✅ |
 | 4 | Build GPT from scratch | Mini-GPT trained on Arabic text | ⬜ |
 | 5 | Tokenizers + Stanford CS336 | Arabic vs. English tokenization study | ⬜ |
 | 6 | Agents fundamentals | First tool-calling agent | ⬜ |
@@ -29,6 +29,7 @@
 ```
 01-micrograd/   backprop & autograd engine from scratch
 02-makemore/    character-level language models
+03-training-deep-nets/  init, saturation, BatchNorm (+ Arabic twist)
 03-gpt/         transformer / GPT from scratch + tokenizer study
 agents/         tool-calling agents, memory, error recovery
 papers/         paper notes + reproduction
