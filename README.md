@@ -14,7 +14,7 @@
 | 1 | Backprop from scratch (micrograd) | [`01-micrograd`](./01-micrograd) | ✅ |
 | 2 | Language models v1 (bigram → MLP) | [`02-makemore`](./02-makemore): Arabic name generator | ✅ |
 | 3 | Training deep nets (activations, BatchNorm) | [`03-training-deep-nets`](./03-training-deep-nets): "What breaks training" | ✅ |
-| 4 | Build GPT from scratch | Mini-GPT trained on Arabic text | ⬜ |
+| 4 | Build GPT from scratch | [`04-mini-gpt`](./04-mini-gpt): Mini-GPT trained on Arabic text | ✅ |
 | 5 | Tokenizers + Stanford CS336 | Arabic vs. English tokenization study | ⬜ |
 | 6 | Agents fundamentals | First tool-calling agent | ⬜ |
 | 7 | Agent frameworks, memory, error recovery | Research-assistant agent (HF Spaces) | ⬜ |
@@ -31,6 +31,7 @@
 02-makemore/    character-level language models
 03-training-deep-nets/  init, saturation, BatchNorm (+ Arabic twist)
 03-gpt/         transformer / GPT from scratch + tokenizer study
+04-mini-gpt/    GPT from scratch on Arabic Wikipedia (+ tashkeel twist)
 agents/         tool-calling agents, memory, error recovery
 papers/         paper notes + reproduction
 ```
