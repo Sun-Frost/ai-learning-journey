@@ -1,24 +1,43 @@
 # 🔥 AI Learning Journey
 
-Building modern AI from first principles: neural networks from scratch, then language models up to a GPT, trained on Arabic. All on free tools.
+**Modern AI, from first principles.** I'm building it all from scratch: backprop by hand, my own language models, and a GPT trained on Arabic. Every step runs on free tools and is documented in public.
 
-by [Farah Amer](https://github.com/Sun-Frost)
+`Nov 2026 →` · by [Farah Amer](https://github.com/Sun-Frost)
 
 ---
 
-## 📁 Projects
+## 🗺️ The journey so far
 
-| | Project | What's inside |
-|---|---|---|
-| 01 | [`01-micrograd`](./01-micrograd) | Backprop & an autograd engine from scratch |
-| 02 | [`02-makemore`](./02-makemore) | Character-level language models: bigram → MLP, Arabic name generator |
-| 03 | [`03-training-deep-nets`](./03-training-deep-nets) | What breaks training: init, saturation, BatchNorm (+ Arabic twist) |
-| 04 | [`04-mini-gpt`](./04-mini-gpt) | GPT from scratch on Arabic Wikipedia (+ tashkeel twist) |
+| # | Focus | Deliverable | Status |
+|---|---|---|---|
+| 0 | Kickoff: LLMs & agents big picture, free toolkit setup | Toolkit ready, first paper logged | ✅ |
+| 1 | Backprop from scratch (micrograd) | [`01-micrograd`](./01-micrograd) | ✅ |
+| 2 | Language models v1 (bigram → MLP) | [`02-makemore`](./02-makemore): Arabic name generator | ✅ |
+| 3 | Training deep nets (activations, BatchNorm) | [`03-training-deep-nets`](./03-training-deep-nets): "What breaks training" | ✅ |
+| 4 | Build GPT from scratch | [`04-mini-gpt`](./04-mini-gpt): GPT on Arabic Wikipedia + the tashkeel twist | ✅ |
+| … | 👀 | more coming | |
+
+## ✨ Highlights
+
+- **Arabic, not just English.** Every model so far also gets an Arabic twist: Arabic names, Arabic BatchNorm, a GPT on Arabic Wikipedia.
+- **Stripping tashkeel made my GPT better at the *other* letters too.** Harakat are under 1% of the text, yet removing them cut val loss by 0.156, more than the harakat alone could explain. [Details →](./04-mini-gpt)
+- **BatchNorm loses on English names and wins on Arabic.** It's the same model; the difference is 6× less data, so the batch noise turns into a regularizer. [Details →](./03-training-deep-nets)
+
+## 📁 Structure
+
+```
+01-micrograd/           backprop & autograd engine from scratch
+02-makemore/            character-level language models
+03-training-deep-nets/  init, saturation, BatchNorm (+ Arabic twist)
+04-mini-gpt/            GPT from scratch on Arabic Wikipedia (+ tashkeel twist)
+```
 
 ## 📚 Resources (all free)
 
 - [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html), Andrej Karpathy
 - [CS336: Language Modeling from Scratch](https://cs336.stanford.edu/), Stanford
+- [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic
+- [AI Agents Course](https://huggingface.co/agents-course), Hugging Face
 - [Daily Papers](https://huggingface.co/papers), Hugging Face
 
 **Compute:** Google Colab & Kaggle free GPUs
@@ -29,3 +48,7 @@ by [Farah Amer](https://github.com/Sun-Frost)
 |---|---|---|
 | 1 | [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) | Agents |
 | 2 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) | Reasoning |
+
+---
+
+*Learning in public. Feel free to open an issue if you spot a mistake.*
