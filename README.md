@@ -30,7 +30,6 @@
 01-micrograd/   backprop & autograd engine from scratch
 02-makemore/    character-level language models
 03-training-deep-nets/  init, saturation, BatchNorm (+ Arabic twist)
-03-gpt/         transformer / GPT from scratch + tokenizer study
 04-mini-gpt/    GPT from scratch on Arabic Wikipedia (+ tashkeel twist)
 agents/         tool-calling agents, memory, error recovery
 papers/         paper notes + reproduction
