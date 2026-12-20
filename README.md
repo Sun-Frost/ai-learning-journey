@@ -51,4 +51,4 @@
 
 ---
 
-*Learning in public. Feel free to open an issue if you spot any mistake.*
+*Learning in public. Feel free to open an issue if you spot a mistake.*
