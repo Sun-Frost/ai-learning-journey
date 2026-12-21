@@ -16,6 +16,7 @@
 | 3 | Training deep nets (activations, BatchNorm) | [`03-training-deep-nets`](./03-training-deep-nets): "What breaks training" | ✅ |
 | 4 | Build GPT from scratch | [`04-mini-gpt`](./04-mini-gpt): GPT on Arabic Wikipedia + the tashkeel twist | ✅ |
 | 5 | Tokenizers (BPE from scratch) | [`05-tokenizer`](./05-tokenizer): own BPE + English vs MSA vs Lebanese study | ✅ |
+| 6 | Agents: function calling + self-critique | [`agents/01-tiny-agent`](./agents/01-tiny-agent): hand-written agent loop + Reflexion-style critic | ✅ |
 | … | 👀 | more coming | |
 
 ## ✨ Highlights
@@ -23,6 +24,7 @@
 - **Arabic, not just English.** Every model so far also gets an Arabic twist: Arabic names, Arabic BatchNorm, a GPT on Arabic Wikipedia.
 - **Stripping tashkeel made my GPT better at the *other* letters too.** Harakat are under 1% of the text, yet removing them cut val loss by 0.156, more than the harakat alone could explain. [Details →](./04-mini-gpt)
 - **Lebanese pays a token tax.** Per letter, Lebanese needs +13% tokens on GPT-4o's tokenizer and +22% on AraBERT vs MSA. My own BPE trained on MSA Wikipedia showed the same gap, so it comes straight from the training text. [Details →](./05-tokenizer)
+- **An LLM critic fell for circular evidence.** My agent typed a guessed year into the calculator, then cited it as tool-backed, and the critic passed it. A 5-line code check caught what prompt rules couldn't. [Details →](./agents/01-tiny-agent)
 - **BatchNorm loses on English names and wins on Arabic.** It's the same model; the difference is 6× less data, so the batch noise turns into a regularizer. [Details →](./03-training-deep-nets)
 
 ## 📁 Structure
@@ -33,6 +35,7 @@
 03-training-deep-nets/  init, saturation, BatchNorm (+ Arabic twist)
 04-mini-gpt/            GPT from scratch on Arabic Wikipedia (+ tashkeel twist)
 05-tokenizer/           BPE from scratch + Arabic tokenization study
+agents/01-tiny-agent/   agent loop with native function calling + self-critic
 ```
 
 ## 📚 Resources (all free)
@@ -51,6 +54,7 @@
 |---|---|---|
 | 1 | [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) | Agents |
 | 2 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) | Reasoning |
+| 3 | [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | Agents |
 
 ---
 
